@@ -25,9 +25,9 @@ export default function Home(){
  const reduced=useReducedMotion()
  function book(name=''){return <button className="pill" onClick={()=>{setService(name);setMenu(false);dialog.current.showModal()}}>Book now</button>}
  return <main id="home">
+ <header><Logo/><nav className={menu?'open':''} onClick={()=>setMenu(false)}>{['Home','Services','About','Locations','Contact'].map(n=><a key={n} href={'#'+n.toLowerCase()}>{n}</a>)}</nav>{book()}<button className="menu" aria-label="Toggle navigation" aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?'×':'☰'}</button></header>
  <section className="intro">
  <svg className="flourish" viewBox="0 0 450 360" aria-hidden="true"><path d="M-10 7C97-1-8 155 93 178S196 250 165 315S211 369 255 332S408 287 426 361"/></svg>
- <header><Logo/><nav className={menu?'open':''} onClick={()=>setMenu(false)}>{['Home','Services','About','Locations','Contact'].map(n=><a key={n} href={'#'+n.toLowerCase()}>{n}</a>)}</nav>{book()}<button className="menu" aria-label="Toggle navigation" aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?'×':'☰'}</button></header>
  <div className="hero wrap"><div className="copy"><h1>{['Advanced','Skincare &','Nail Care'].map((text,i)=><span className={i===2?'accent':''} key={text}>{reduced?text:<BlurText text={text} delay={65} distance={10} stepDuration={.26}/>}</span>)}</h1>
  <p>Beauty spas in Gaborone and Francistown, Botswana.</p>{book()}</div>
  <Arch id={6} alt="Woman with natural curls enjoying the sunlight"/></div></section>

@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-:root{--paper:#fff8f7;--pink:#d50978;--ink:#271720;scroll-behavior:smooth}
+:root{--nav-height:clamp(96px,9.4vw,150px);scroll-padding-top:var(--nav-height);--paper:#fff8f7;--pink:#d50978;--ink:#271720;scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 'DM Sans',sans-serif}
 body:before{pointer-events:none;content:'';position:absolute;inset:0;z-index:-1;background:url('/paper.webp') center top / max(850px,100%) auto repeat-y;opacity:.41}
 body{position:relative;isolation:isolate}
@@ -10,7 +10,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ec
 h1,h2,h3,p{margin:0}
 header,.wrap,footer,nav,article,.stats,.tips,.arrows,#contact>div{display:flex;align-items:center;justify-content:space-between}
 header,.wrap{width:87.5%;max-width:1440px;margin:auto;position:relative}
-header{height:clamp(96px,9.4vw,150px);z-index:auto}
+header{position:sticky;top:0;height:var(--nav-height);z-index:5}
+header::before{content:'';position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:var(--paper)}
 .logo{width:clamp(145px,14vw,220px);aspect-ratio:2.5;overflow:hidden;position:relative;mix-blend-mode:multiply}
 .logo img{width:121%;position:absolute;left:-10.5%;top:-96%;mix-blend-mode:multiply}
 nav{margin-left:auto;gap:3vw;margin-right:3.6vw}
@@ -80,7 +81,7 @@ dialog::backdrop{background:#21081785;backdrop-filter:blur(6px)}
 .call{display:block;margin-top:22px;text-decoration:underline}
 body:has(dialog[open]){overflow:hidden}
 @media(max-width:960px){
-header{height:90px}
+:root{--nav-height:90px}
 .logo{width:122px}
 header .pill{margin-left:auto;padding:0 18px;font-size:12px;min-height:44px}
 .menu{display:block;width:44px;height:44px;font-size:22px;margin-right:-10px;margin-left:6px}
